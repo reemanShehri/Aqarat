@@ -8,59 +8,36 @@ use Illuminate\Http\Request;
 
 class InquiriesController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // عرض كل الاستفسارات
     public function index()
     {
-        //
+        $inquiries = Inquiry::with(['user', 'property'])->latest()->paginate(15);
+        return view('admin.inquiries.index', compact('inquiries'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Inquiry $inquiry)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // تعديل حالة الاستفسار
     public function edit(Inquiry $inquiry)
     {
-        //
+        return view('admin.inquiries.edit', compact('inquiry'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Inquiry $inquiry)
     {
-        //
+        $request->validate([
+            'status' => 'required|in:pending,answered,closed', // اضبط الحالات حسب ما تريد
+        ]);
+
+        $inquiry->update([
+            'status' => $request->status,
+        ]);
+
+        return redirect()->route('admin.inquiries.index')->with('success', 'Inquiry updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // حذف الاستفسار
     public function destroy(Inquiry $inquiry)
     {
-        //
+        $inquiry->delete();
+        return redirect()->route('admin.inquiries.index')->with('success', 'Inquiry deleted successfully.');
     }
 }

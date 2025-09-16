@@ -22,7 +22,14 @@ class ContactController extends Controller
             'message' => 'required|string|max:2000',
         ]);
 
-        Contact::create($request->only('name', 'email', 'message'));
+
+        Contact::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'message' => $request->message,
+        'user_id' => auth()->id(), // 🟢 هون بنحط اليوزر الحالي
+    ]);
+        // Contact::create($request->only('name', 'email', 'message'));
 
         return redirect()->back()->with('success', 'Message sent successfully!');
     }

@@ -33,6 +33,61 @@
 
     </x-slot>
 
+
+
+    {{--  --}}
+
+    <div x-data="{ open: false }" class="relative">
+
+    <!-- زر فتح/إغلاق -->
+      <button @click="open = !open"
+            class="p-2 bg-gray-700 text-white rounded-md fixed top-4 left-4 z-50 text-sm flex items-center gap-1">
+        <span x-show="!open">☰</span>
+        <span x-show="open">✖</span>
+    </button>
+
+    <!-- الـ Sidebar -->
+    <div x-show="open"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="-translate-x-full opacity-0"
+         x-transition:enter-end="translate-x-0 opacity-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="translate-x-0 opacity-100"
+         x-transition:leave-end="-translate-x-full opacity-0"
+         class="fixed top-0 left-0 w-64 h-full bg-white dark:bg-gray-800 shadow-lg p-6 z-40">
+
+        <h2 class="text-lg font-bold mb-6 text-gray-700 dark:text-gray-200">     Navigation</h2>
+
+        <nav class="flex flex-col gap-3">
+            <a href="{{ route('contact') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                📞 Contact Us
+            </a>
+            <a href="{{ route('about') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                ℹ️ About Us
+            </a>
+            <a href="{{ route('categories.create') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                ➕ Add Category
+            </a>
+            <a href="{{ route('categories.index') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                📂 Browse Categories
+            </a>
+            <a href="{{ route('p.create') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                ➕ Add Property
+            </a>
+            <a href="{{ route('p.index') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                🏘 Browse Properties
+            </a>
+        </nav>
+    </div>
+
+    <!-- Overlay لتعتيم الخلفية -->
+    <div x-show="open"
+         @click="open = false"
+         class="fixed inset-0 bg-black bg-opacity-50 z-30"></div>
+</div>
+
+
+{{--  --}}
     <div class="py-6 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6 bg-gray-50 min-h-screen">
 
         {{-- أيقونات التنقل --}}
@@ -76,49 +131,58 @@
         <p class="text-gray-500">No inquiries received yet for your properties.</p>
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead>
-                    <tr>
-                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Property</th>
-                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">whatsapp</th>
-                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Message</th>
-                        <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-100">
-                    @foreach($myInquiries as $inquiry)
-                        <tr>
-                            <td class="px-4 py-2">
-                                @if($inquiry->property)
-                                    <a href="{{ route('properties.show', $inquiry->property) }}" class="text-blue-600 hover:underline">
-                                        {{ $inquiry->property->title }}
-                                    </a>
-                                @else
-                                    -
-                                @endif
-                            </td>
-                            <td class="px-4 py-2">{{ $inquiry->user->name }}</td>
-<td class="px-4 py-2">
-    @if($inquiry->user->whatsapp)
-        <a href="https://wa.me/{{ $inquiry->user->whatsapp }}" target="_blank"
-           class="text-green-600 hover:underline flex items-center space-x-1">
-            <!-- أيقونة واتساب -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" class="w-4 h-4">
-                <path d="M13.601 2.326A7.932 7.932 0 0 0 8.002.001a7.94 7.94 0 0 0-6.835 11.879L.063 16l4.205-1.09A7.94 7.94 0 0 0 8.002 16c4.418 0 8-3.582 8-8a7.94 7.94 0 0 0-2.401-5.674zM8.002 14.5a6.48 6.48 0 0 1-3.356-.922l-.24-.144-2.494.647.666-2.43-.157-.25a6.479 6.479 0 0 1-.978-3.45c0-3.584 2.916-6.5 6.5-6.5a6.48 6.48 0 0 1 6.5 6.5c0 3.584-2.916 6.5-6.5 6.5zm3.59-4.85c-.196-.099-1.163-.573-1.344-.638-.181-.066-.313-.099-.444.099s-.509.638-.624.767c-.115.132-.23.148-.426.05-.196-.099-.827-.305-1.576-.972a5.948 5.948 0 0 1-1.103-1.366c-.115-.198-.012-.305.087-.403.089-.088.197-.23.296-.345.099-.115.131-.197.197-.329.066-.132.033-.247-.017-.345-.05-.099-.444-1.074-.61-1.473-.161-.388-.326-.336-.444-.341-.115-.005-.247-.006-.379-.006a.73.73 0 0 0-.529.247c-.181.198-.693.676-.693 1.65s.71 1.916.81 2.049c.099.132 1.399 2.137 3.396 2.994.475.204.845.326 1.133.418.476.151.908.13 1.25.079.381-.057 1.163-.475 1.327-.933.165-.459.165-.85.115-.933-.05-.082-.181-.132-.377-.23z"/>
-            </svg>
-            <span>{{ $inquiry->user->whatsapp }}</span>
-        </a>
-    @else
-        <span class="text-gray-400">-</span>
-    @endif
-</td>
-                            <td class="px-4 py-2">{{ Str::limit($inquiry->message, 50) }}</td>
-                            <td class="px-4 py-2">{{ $inquiry->created_at->format('Y-m-d H:i') }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+     <table class="min-w-full divide-y divide-gray-200">
+    <thead>
+        <tr>
+            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Property</th>
+            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
+            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">WhatsApp</th>
+            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Message</th>
+            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+            <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+        </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-100">
+        @foreach($myInquiries as $inquiry)
+            <tr>
+                <td class="px-4 py-2">
+                    @if($inquiry->property)
+                        <a href="{{ route('properties.show', $inquiry->property) }}" class="text-blue-600 hover:underline">
+                            {{ $inquiry->property->title }}
+                        </a>
+                    @else
+                        -
+                    @endif
+                </td>
+                <td class="px-4 py-2">{{ $inquiry->user->name }}</td>
+                <td class="px-4 py-2">
+                    @if($inquiry->user->whatsapp)
+                        <a href="https://wa.me/{{ $inquiry->user->whatsapp }}" target="_blank"
+                           class="text-green-600 hover:underline flex items-center space-x-1">
+                            <!-- أيقونة واتساب -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" class="w-4 h-4">
+                                <path d="M13.601 2.326A7.932 7.932 0 0 0 8.002.001a7.94 7.94 0 0 0-6.835 11.879L.063 16l4.205-1.09A7.94 7.94 0 0 0 8.002 16c4.418 0 8-3.582 8-8a7.94 7.94 0 0 0-2.401-5.674zM8.002 14.5a6.48 6.48 0 0 1-3.356-.922l-.24-.144-2.494.647.666-2.43-.157-.25a6.479 6.479 0 0 1-.978-3.45c0-3.584 2.916-6.5 6.5-6.5a6.48 6.48 0 0 1 6.5 6.5c0 3.584-2.916 6.5-6.5 6.5zm3.59-4.85c-.196-.099-1.163-.573-1.344-.638-.181-.066-.313-.099-.444.099s-.509.638-.624.767c-.115.132-.23.148-.426.05-.196-.099-.827-.305-1.576-.972a5.948 5.948 0 0 1-1.103-1.366c-.115-.198-.012-.305.087-.403.089-.088.197-.23.296-.345.099-.115.131-.197.197-.329.066-.132.033-.247-.017-.345-.05-.099-.444-1.074-.61-1.473-.161-.388-.326-.336-.444-.341-.115-.005-.247-.006-.379-.006a.73.73 0 0 0-.529.247c-.181.198-.693.676-.693 1.65s.71 1.916.81 2.049c.099.132 1.399 2.137 3.396 2.994.475.204.845.326 1.133.418.476.151.908.13 1.25.079.381-.057 1.163-.475 1.327-.933.165-.459.165-.85.115-.933-.05-.082-.181-.132-.377-.23z"/>
+                            </svg>
+                            <span>{{ $inquiry->user->whatsapp }}</span>
+                        </a>
+                    @else
+                        <span class="text-gray-400">-</span>
+                    @endif
+                </td>
+                <td class="px-4 py-2">{{ Str::limit($inquiry->message, 50) }}</td>
+                <td class="px-4 py-2">{{ $inquiry->created_at->format('Y-m-d H:i') }}</td>
+                <td class="px-4 py-2">
+                    <form action="{{ route('inquiries.destroy', $inquiry) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this inquiry?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-red-600 hover:underline text-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        @endforeach
+    </tbody>
+</table>
+
         </div>
     @endif
 </div>

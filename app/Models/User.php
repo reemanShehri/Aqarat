@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Contact;
 use App\Models\Inquiry;
 use App\Models\Favorite;
 use App\Models\Property;
@@ -50,6 +51,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+
+
+
+    public function contacts()
+{
+    return $this->hasMany(Contact::class);
+}
 
 
     public function properties() { return $this->hasMany(Property::class); }

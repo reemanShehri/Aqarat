@@ -5,6 +5,57 @@
         </h2>
     </x-slot>
 
+
+    <div x-data="{ open: false }" class="relative">
+
+    <!-- زر فتح/إغلاق -->
+      <button @click="open = !open"
+            class="p-2 bg-gray-700 text-white rounded-md fixed top-4 left-4 z-50 text-sm flex items-center gap-1">
+        <span x-show="!open">☰</span>
+        <span x-show="open">✖</span>
+    </button>
+
+    <!-- الـ Sidebar -->
+    <div x-show="open"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="-translate-x-full opacity-0"
+         x-transition:enter-end="translate-x-0 opacity-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="translate-x-0 opacity-100"
+         x-transition:leave-end="-translate-x-full opacity-0"
+         class="fixed top-0 left-0 w-64 h-full bg-white dark:bg-gray-800 shadow-lg p-6 z-40">
+
+        <h2 class="text-lg font-bold mb-6 text-gray-700 dark:text-gray-200">     Navigation</h2>
+
+        <nav class="flex flex-col gap-3">
+            <a href="{{ route('contact') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                📞 Contact Us
+            </a>
+            <a href="{{ route('about') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                ℹ️ About Us
+            </a>
+            <a href="{{ route('categories.create') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                ➕ Add Category
+            </a>
+            <a href="{{ route('categories.index') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                📂 Browse Categories
+            </a>
+            <a href="{{ route('p.create') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                ➕ Add Property
+            </a>
+            <a href="{{ route('p.index') }}" class="flex items-center gap-2 p-3 rounded-md hover:bg-blue-100 dark:hover:bg-gray-700">
+                🏘 Browse Properties
+            </a>
+        </nav>
+    </div>
+
+    <!-- Overlay لتعتيم الخلفية -->
+    <div x-show="open"
+         @click="open = false"
+         class="fixed inset-0 bg-black bg-opacity-50 z-30"></div>
+</div>
+
+
     <div class="py-12 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-16 bg-gray-50 dark:bg-gray-900">
 
         {{-- Hero Section --}}
