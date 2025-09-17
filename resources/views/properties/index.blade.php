@@ -87,11 +87,13 @@
                     <a href="{{ route('properties.edit', $property) }}" class="text-yellow-500 hover:underline">Edit</a>
                 @endcan
                 @can('delete', $property)
-                    <form action="{{ route('properties.destroy', $property) }}" method="POST" onsubmit="return confirm('Are you sure?');" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="text-red-500 hover:underline">Delete</button>
-                    </form>
+                    <form action="{{ route('properties.destroy', $property) }}" method="POST" class="flex-1">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="w-full bg-red-500 text-white py-2 rounded-lg shadow hover:bg-red-600 transition">
+                                        🗑 Delete
+                                    </button>
+                                </form>
                 @endcan
             </div>
         </div>

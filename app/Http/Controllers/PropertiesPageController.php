@@ -138,16 +138,23 @@ if ($request->hasFile('image')) {
     }
 
     // حذف العقار
-    public function destroy(Property $property)
-    {
-        if($property->image){
-            foreach(json_decode($property->image) as $image){
+  public function destroy(Property $property)
+{
+    if ($property->image) {
+        $images = json_decode($property->image, true); // رجّع كمصفوفة
+        if (is_array($images)) {
+            foreach ($images as $image) {
                 Storage::disk('public')->delete($image);
             }
+        } else {
+            // حالة صورة وحدة محفوظة كنص
+            Storage::disk('public')->delete($property->image);
         }
-
-        $property->delete();
-
-        return redirect()->route('p.index')->with('success', 'Property deleted successfully!');
     }
+
+    $property->delete();
+
+    return redirect()->route('p.index')->with('success', ' deleted successfully!');
+}
+
 }

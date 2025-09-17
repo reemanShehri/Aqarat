@@ -88,7 +88,7 @@
             <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror
 
-  
+
 
         <button type="submit" class="bg-blue-500 text-white py-2 px-6 rounded-lg hover:bg-blue-600 transition">
             Submit Inquiry
@@ -115,11 +115,13 @@
         @if(auth()->check() && auth()->id() === $property->user_id)
             <div class="flex space-x-2">
                 <a href="{{ route('properties.edit', $property) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded shadow">Edit</a>
-                <form action="{{ route('p.destroy', $property) }}" method="POST" onsubmit="return confirm('Are you sure?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded shadow">Delete</button>
-                </form>
+                <form action="{{ route('properties.destroy', $property) }}" method="POST" class="flex-1">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="w-full bg-red-500 text-white py-2 rounded-lg shadow hover:bg-red-600 transition">
+                                        🗑 Delete
+                                    </button>
+                                </form>
                 <a href="{{ route('p.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded shadow">Back to List</a>
             </div>
 
