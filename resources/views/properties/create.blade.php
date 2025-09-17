@@ -12,7 +12,7 @@
     <nav class="bg-white shadow-md">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="text-2xl font-bold text-gray-800">
-                RealEstate<span class="text-blue-500">Hub</span>
+                Aqarat<span class="text-blue-500">Platform</span>
             </div>
             <ul class="flex space-x-6">
                 <li><a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-medium">Dashboard</a></li>
